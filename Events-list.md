@@ -1,5 +1,3 @@
-# Events list
-
 We will list all the events used in the Roster system and briefly explain what change do they represent and how are they handled.
 
 ## Application form events
