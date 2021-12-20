@@ -1,4 +1,4 @@
-So, you want to create a new service that is integrated with Roster? Look no further, we'll show you how.
+So, you want to create a new service that is integrated with Rooster? Look no further, we'll show you how.
 
 Prerequisites:
 * .NET 6 SDK installed
