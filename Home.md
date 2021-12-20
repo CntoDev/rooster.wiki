@@ -52,6 +52,7 @@ Consider a domain event as a fact of some change that happened in the system whi
     }
 ```
 
+# Enter domain Aggregate
 Event itself is _published_ on the event bus from **domain layer** of the application - **Roster.Core**. In our example, `ApplicationFormSubmitted` event is published from domain class `ApplicationForm` using method `Accept`.
 
 ```
@@ -82,6 +83,7 @@ Event itself is _published_ on the event bus from **domain layer** of the applic
 
 `ApplicationForm` class is an aggregate root inheriting `AggregateRoot` abstract class. Aggregate root is a concept of group of entity and value objects tied together in one cluster of behavior that guarantees atomic transactional consistency at all times. Each aggregate has a **aggregate root** class that is controlling all changes to that aggregate. All references to other types (classes or value objects) inside the aggregate are strictly forbidden for other parts of the system. You can read more about concept of aggregates [here](https://martinfowler.com/bliki/DDD_Aggregate.html).
 
+# Connecting the pieces in application service
 Once a domain class publishes a domain event, application service layer is responsible for dispatching it to event bus. In our example, that work is done inside `ApplicationFormService` class.
 
 ```
@@ -111,6 +113,7 @@ Event bus implementation and implementation of database (storage) is being injec
         }
 ```
 
+# A new life - consumers
 So, what happens now with our event? It gets published to Rabbit MQ event bus and once it is there, it gets **consumed** by other services. In our example, it is being consumed by the same service that is publishing it, but it can be consumed by any other microservice in the same way. Consumer of this event is called `MemberCreationConsumer`. Since Roster uses MassTransit framework, all consumers need to implement `IConsumer` generic interface, so in our example it looks like this:
 
 ```
@@ -145,4 +148,5 @@ Consumer is basically unwrapping the event (message) and sending contents of it 
 
 Here you can see lifecycle being repeated. Once an aggregate root `Member` gets created, it's saved to storage (database) and again, events that are result of given operation are published to the event bus. That enables chaining different operations together without coupling them into one giant blob of references.
 
+# Domain Driven Design approach
 This approach of splitting work between conceptually sound and understood parts of the system, using ubiquitous language that all parties in the development (engineers, stakeholders, product managers etc) understand is called **Domain Driven Design**. If you're interested to know more about it, we recommend reading highly rated book by Eric Evans [Domain-Driven Design: Tackling Complexity in the Heart of Software](https://www.amazon.com/Domain-Driven-Design-Tackling-Complexity-Software/dp/0321125215). A small but informative introduction by the author is available on [Youtube](https://www.youtube.com/watch?v=pMuiVlnGqjk).
