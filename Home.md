@@ -1,4 +1,6 @@
-Welcome to Roster project!
+![Rooster](https://i.imgur.com/BuP2qWsb.jpg)
+
+Welcome to Rooster project!
 
 This Wiki has been written for project maintainers, ie. you. This wiki assumes you have basic knowledge of object oriented concepts and some basic knowledge of C#. Entire Roster has been written in C# using .NET SDK 6. Roster is deployed as Docker container so basic understanding of Docker is necessary. 
 
