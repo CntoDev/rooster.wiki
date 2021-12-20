@@ -55,7 +55,7 @@ Consider a domain event as a fact of some change that happened in the system whi
 ```
 
 # Enter domain Aggregate
-Event itself is _published_ on the event bus from **domain layer** of the application - **Roster.Core**. In our example, `ApplicationFormSubmitted` event is published from domain class `ApplicationForm` using method `Accept`.
+Event itself is _published_ on the event bus from **domain layer** of the application - **Roster.Core**. In our example, `ApplicationFormAccepted` event is published from domain class `ApplicationForm` using method `Accept`.
 
 ```
         internal void Accept()
