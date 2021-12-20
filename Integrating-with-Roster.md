@@ -79,4 +79,4 @@ Create consumer(s) that listen to events you care about.
     }
 ```
 
-For working example see [here](https://github.com/CntoDev/level-up/blob/develop/roster/examples/IntegrationService/Program.cs).
+For working example see [here](https://github.com/CntoDev/rooster/tree/develop/examples/IntegrationService).
