@@ -2,11 +2,11 @@
 
 Welcome to Rooster project!
 
-This Wiki has been written for project maintainers, ie. you. This wiki assumes you have basic knowledge of object oriented concepts and some basic knowledge of C#. Entire Roster has been written in C# using .NET SDK 6. Roster is deployed as Docker container so basic understanding of Docker is necessary. 
+This Wiki has been written for project maintainers, ie. you. This wiki assumes you have basic knowledge of object oriented concepts and some basic knowledge of C#. Entire Rooster has been written in C# using .NET SDK 6. Rooster is deployed as Docker container so basic understanding of Docker is necessary. 
 
 # A life of domain event
 
-Roster is a collection of microservices that run together in an [event driven system](https://docs.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven). Microservices communicate using [RabbitMq](https://www.rabbitmq.com/) message bus. Since C# has a great library for event-driven architecture, all microservices are using [MassTransit](https://masstransit-project.com/) framework to communicate with other parts and **with itself** by sending [Domain events](https://martinfowler.com/eaaDev/DomainEvent.html). 
+Rooster is a collection of microservices that run together in an [event driven system](https://docs.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven). Microservices communicate using [RabbitMq](https://www.rabbitmq.com/) message bus. Since C# has a great library for event-driven architecture, all microservices are using [MassTransit](https://masstransit-project.com/) framework to communicate with other parts and **with itself** by sending [Domain events](https://martinfowler.com/eaaDev/DomainEvent.html). 
 
 Consider a domain event as a fact of some change that happened in the system which is interesting to us and other microservices. One example is, once interviewer conducts an interview with an applicant, interviewer accepts the applicant's application to join CNTO. Once the UI button gets clicked, system emits an event called `ApplicationFormAccepted`. All events are simple classes implementing `IEvent` interface and are usually implemented as C# records (new feature in C# 9). 
 
