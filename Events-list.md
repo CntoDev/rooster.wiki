@@ -1,4 +1,4 @@
-We will list all the events used in the Roster system and briefly explain what change do they represent and how are they handled.
+We will list all the events used in the Roster system and briefly explain what change do they represent.
 
 ## Application form events
 
