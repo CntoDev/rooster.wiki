@@ -58,4 +58,25 @@ Microsoft.Extensions.Hosting.IHost host = Host.CreateDefaultBuilder(args)
     .Build();
 ```
 
+Create consumer(s) that listen to events you care about.
+
+```
+
+    public class SampleConsumer : IConsumer<AutomaticDischargeToggled>
+    {
+        readonly ILogger<SampleConsumer> _logger;
+
+        public SampleConsumer(ILogger<SampleConsumer> logger)
+        {
+            _logger = logger;    
+        }
+
+        public Task Consume(ConsumeContext<AutomaticDischargeToggled> context)
+        {
+            _logger.LogInformation("Consuming event {@event}", context.Message);
+            return Task.CompletedTask;
+        }
+    }
+```
+
 For working example see [here](https://github.com/CntoDev/level-up/blob/develop/roster/examples/IntegrationService/Program.cs).
