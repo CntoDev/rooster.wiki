@@ -37,6 +37,10 @@ In powershell (root folder of Web project) type `dotnet ef database update`. If 
 1. Once for roster db context `dotnet ef database update --context RosterDbContext`.
 1. Once for process (saga) db context `dotnet ef database update --context ProcessDbContext`.
 
+### Troubleshooting
+
+At one point of updating `RosterDbContext` you might get `pgsql.PostgresException (0x80004005): 2BP01: cannot drop sequence "RankId" because other objects depend on it`. Open the pgadmin tool and run command `alter table "Ranks" alter column "Id" drop default;` in the `Roster` database.
+
 ## Start the application
 
 Type `dotnet run` and hopefully your server will start. Monitor the console for any potential issues. Also, log file named roster-log-*.txt should give you more details on any problems. Application is using [Serilog](https://serilog.net/) for logging.
